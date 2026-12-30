@@ -779,3 +779,22 @@ button.ph-btn{background:#A6D269!important;color:#023528!important}
 .vids-ed #homeVideos .vt-txt b{font-size:17px}
 .vids-ed #homeVideos .vplay{top:0;left:0;right:0;height:auto;aspect-ratio:16/9;bottom:auto}
 .vids-ed #homeVideos .vtile img{display:block;width:100%}
+/* ===== mobile fixes ===== */
+@media (max-width:700px){
+  .sec-word{font-size:clamp(40px,12.5vw,64px)!important;line-height:.95!important;margin-bottom:14px!important}
+  .about-ed .sec-word,.split-h .sec-word{position:static!important;display:block}
+  .creds{overflow:hidden}
+  .creds .sec-word{font-size:clamp(44px,14vw,70px)!important}
+  .cred-areas{grid-template-columns:1fr!important;gap:8px!important}
+  .cert-fan{height:250px!important;margin:10px 0 0!important}
+  .cert-fan img{width:78%!important;left:11%!important}
+  .vids-ed #homeVideos{grid-template-columns:1fr!important;gap:16px!important}
+  .vids-ed #homeVideos .vt-txt b{font-size:17px}
+  .book-points{flex-direction:column;gap:10px!important}
+  .ph-form{grid-template-columns:1fr!important}
+  .book-cal-ph{padding:22px 18px!important}
+  .ph-days,.ph-times{gap:6px!important}
+  .foot .foot-in{flex-direction:column;align-items:flex-start!important;gap:12px!important}
+  .foot .foot-in>span:first-child{margin-bottom:6px;font-weight:600}
+}
+@media (max-width:700px){.cinfo li{grid-template-columns:1fr!important;gap:4px}.cinfo li a,.cinfo li{overflow-wrap:anywhere}}
