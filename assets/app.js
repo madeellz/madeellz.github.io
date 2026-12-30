@@ -208,6 +208,36 @@
     })(t0);
   }
 
+  // ---------- services strip: duplicate for a seamless loop ----------
+  var dl = document.querySelector('.deliver .cols6');
+  if (dl && !dl.parentNode.classList.contains('marq')) {
+    var wrapM = document.createElement('div'); wrapM.className = 'marq';
+    dl.parentNode.insertBefore(wrapM, dl); wrapM.appendChild(dl);
+    Array.prototype.slice.call(dl.children).forEach(function (li, i) {
+      li.style.counterIncrement = 'none'; li.setAttribute('data-n', ('0' + (i + 1)).slice(-2));
+      var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); dl.appendChild(c);
+    });
+  }
+
+  // ---------- count-up on the big numbers (final value stays in the HTML) ----------
+  var nums = document.querySelectorAll('.bignums b');
+  if (nums.length && 'IntersectionObserver' in window && !reduce) {
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return; cio.unobserve(en.target);
+        var b = en.target, t = b.firstChild; if (!t || t.nodeType !== 3) return;
+        var fin = t.nodeValue, n = parseInt(fin.replace(/,/g, ''), 10); if (!n) return;
+        var t0 = performance.now(), dur = 1600;
+        (function step(now) {
+          var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+          t.nodeValue = k < 1 ? Math.round(n * e).toLocaleString('en-US') : fin;
+          if (k < 1) requestAnimationFrame(step);
+        })(t0);
+      });
+    }, { threshold: .6 });
+    nums.forEach(function (b) { cio.observe(b); });
+  }
+
   // ---------- reveal ----------
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
