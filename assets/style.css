@@ -485,3 +485,5 @@ h2{font-size:clamp(28px,3.2vw,42px);margin-bottom:14px}
 .hero-tags li{font-size:13px}
 .brand img{height:24px;width:auto}
 .ed-sub{font-size:20px;max-width:420px;color:rgba(254,247,235,.9)}
+.hero.ed .giant,.hero.ed .portrait{will-change:transform}
+@media (max-width:900px){.hero.ed .portrait{transform:none!important}}

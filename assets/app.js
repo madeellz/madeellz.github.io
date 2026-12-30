@@ -185,6 +185,29 @@
       c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
     });
   });
+  // ---------- hero parallax (ΛDEL drifts behind the portrait) ----------
+  var giant = document.querySelector('.hero.ed .giant'), por = document.querySelector('.hero.ed .portrait');
+  if (giant && !reduce) {
+    var tx = 0, ty = 0, cx = 0, cy = 0, sy = 0;
+    if (window.matchMedia('(pointer:fine)').matches) {
+      document.querySelector('.hero.ed').addEventListener('mousemove', function (e) {
+        tx = (e.clientX / window.innerWidth - .5) * -28; ty = (e.clientY / window.innerHeight - .5) * -14;
+      });
+    }
+    window.addEventListener('scroll', function () { sy = window.scrollY; }, { passive: true });
+    var t0 = performance.now();
+    (function loop(t) {
+      cx += (tx - cx) * .06; cy += (ty - cy) * .06;
+      var drift = Math.sin((t - t0) / 3200) * 6;
+      if (t - t0 > 1500) {
+        giant.style.animation = 'none'; giant.style.opacity = 1;
+        giant.style.transform = 'translateX(-50%) translate3d(' + (cx + drift).toFixed(2) + 'px,' + (cy + sy * .35).toFixed(2) + 'px,0)';
+        if (por && t - t0 > 1800) { por.style.animation = 'none'; por.style.opacity = 1; por.style.transform = 'translateX(-26%) translate3d(' + (cx * -.35).toFixed(2) + 'px,' + (sy * .12).toFixed(2) + 'px,0)'; }
+      }
+      requestAnimationFrame(loop);
+    })(t0);
+  }
+
   // ---------- reveal ----------
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
