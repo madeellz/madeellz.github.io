@@ -646,3 +646,23 @@ h2{font-size:clamp(28px,3.2vw,42px);margin-bottom:14px}
 .deliver .cols6 b{white-space:normal!important}
 .deliver .colwin{margin-left:-23px;clip-path:inset(-2px 0 0 23px)}
 .deliver .cols6 b{min-height:2.6em!important}
+/* ΛDEL spans the full content width, edge to edge with the logo and the CV button */
+@media (min-width:901px){.hero.ed .giant{width:min(calc(var(--w) - 56px),calc(100vw - 56px))!important;top:max(90px,12vh)}}
+.hero.ed>svg.peaks{bottom:-2px!important}.hero.ed{margin-bottom:-1px}.hero.ed+section,.hero.ed~section{border-top:0!important;box-shadow:none!important}
+/* services columns: smaller, drag with mouse, no buttons */
+.col-arrows{display:none!important}
+.deliver .colwin{cursor:grab;touch-action:pan-y;user-select:none}
+.deliver .colwin.drag{cursor:grabbing}
+.deliver .cols6 li{flex:0 0 20%!important;padding:20px 20px 12px!important}
+.deliver .cols6 li::before{font-size:13px!important;margin-bottom:26px!important}
+.deliver .cols6 b{font-size:17px!important}
+.deliver .cols6 span{font-size:13.5px!important;max-width:210px}
+@media (max-width:1100px){.deliver .cols6 li{flex-basis:33.333%!important}}
+@media (max-width:700px){.deliver .cols6 li{flex-basis:60%!important}}
+.deliver .colwin{margin-left:-21px!important;clip-path:inset(-2px 0 0 21px)!important}
+/* footer: one dark band, light transparent peaks inside it (user) */
+.foot{position:relative;overflow:hidden;padding:150px 0 40px!important;background:#023528}
+.foot-peaks{position:absolute;left:0;right:0;bottom:0;width:100%;height:220px!important;background:none!important;pointer-events:none}
+.foot .foot-in{position:relative;z-index:1;padding-top:0}
+@media (max-width:700px){.foot{padding-top:90px!important}.foot-peaks{height:140px!important}}
+.foot{padding:56px 0 190px!important}@media (max-width:700px){.foot{padding:44px 0 150px!important}}

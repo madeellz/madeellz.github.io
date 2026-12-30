@@ -229,12 +229,31 @@
     };
     win.addEventListener('mouseenter', function () { hover = true; });
     win.addEventListener('mouseleave', function () { hover = false; });
-    var pb = document.querySelector('.deliver .col-prev'), nb = document.querySelector('.deliver .col-next');
-    if (pb) pb.addEventListener('click', function () { step(-1); });
-    if (nb) nb.addEventListener('click', function () { step(1); });
-    var sx = null;
-    win.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
-    win.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); sx = null; });
+    // drag with the mouse (or finger) to move left / right, snaps to the nearest column
+    var dragging = false, x0 = 0, base = 0, dx = 0;
+    win.addEventListener('pointerdown', function (e) {
+      dragging = true; x0 = e.clientX; dx = 0; base = -idx * colW();
+      dl.style.transition = 'none'; win.classList.add('drag'); win.setPointerCapture(e.pointerId);
+    });
+    win.addEventListener('pointermove', function (e) {
+      if (!dragging) return; dx = e.clientX - x0;
+      var w = colW() * n, x = base + dx; if (x > 0) x -= w; if (x < -w) x += w;
+      dl.style.transform = 'translateX(' + x + 'px)';
+    });
+    var endDrag = function () {
+      if (!dragging) return; dragging = false; win.classList.remove('drag');
+      var w = colW(), x = base + dx; idx = Math.round(-x / w); idx = ((idx % n) + n) % n;
+      if (Math.abs(dx) > 5) { var x2 = base + dx; if (x2 > 0) { idx = Math.round(-(x2 - w * n) / w) % n; } }
+      move(true);
+    };
+    win.addEventListener('pointerup', endDrag); win.addEventListener('pointercancel', endDrag);
+    win.addEventListener('click', function (e) { if (Math.abs(dx) > 5) { e.preventDefault(); e.stopPropagation(); } }, true);
+    // horizontal wheel / trackpad swipe
+    var wheelLock = 0;
+    win.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaX) < Math.abs(e.deltaY) || Math.abs(e.deltaX) < 8) return;
+      e.preventDefault(); var now = Date.now(); if (now < wheelLock) return; wheelLock = now + 600; step(e.deltaX > 0 ? 1 : -1);
+    }, { passive: false });
     window.addEventListener('resize', function () { move(false); });
     if (!reduce) setInterval(function () { if (!hover && document.visibilityState === 'visible') step(1); }, 3200);
   }
