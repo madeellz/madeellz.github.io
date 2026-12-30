@@ -675,3 +675,9 @@ h2{font-size:clamp(28px,3.2vw,42px);margin-bottom:14px}
 .hero.ed .giant{animation:none!important}
 .ed-sub{max-width:none!important;white-space:nowrap}@media (max-width:700px){.ed-sub{white-space:normal}}
 .deliver .cols6 li{padding-left:21px!important;padding-right:21px!important}.split-h .sec-word{margin-bottom:28px}
+/* home videos: edge to edge, no empty sides (user) */
+.vids-ed #homeVideos{width:100vw;margin-left:calc(50% - 50vw);border-radius:0;gap:2px}
+.vids-ed #homeVideos .vtile{aspect-ratio:3/4}
+.vtile img.hq{transform:scale(1.34)}            /* crop the black bars of 4:3 thumbnails */
+.vtile:hover img.hq{transform:scale(1.4)}
+.vids-ed .vt-txt{padding-left:clamp(20px,2.4vw,40px)!important;padding-right:clamp(20px,2.4vw,40px)!important}

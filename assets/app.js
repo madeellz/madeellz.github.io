@@ -89,7 +89,7 @@
   var hv = document.getElementById('homeVideos');
   if (hv) (window.FEATURED || []).slice(0, 4).forEach(function (v) {
     var t = el('button', 'vtile'); t.type = 'button'; t.setAttribute('aria-label', 'Play ' + v.title);
-    var im = el('img'); im.alt = ''; im.loading = 'lazy'; im.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; t.appendChild(im);
+    var im = el('img'); im.alt = ''; im.loading = 'lazy'; im.src = 'https://i.ytimg.com/vi/' + v.id + (v.short ? '/oar2.jpg' : '/maxresdefault.jpg'); im.addEventListener('error', function () { if (im.src.indexOf('hqdefault') < 0) { im.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; im.classList.add('hq'); } }); t.appendChild(im);
     t.appendChild(el('span', 'vplay'));
     var tx = el('span', 'vt-txt'); tx.appendChild(el('small', null, (v.code || '') + (v.lang ? ' · ' + v.lang : ''))); tx.appendChild(el('b', null, v.title)); t.appendChild(tx);
     t.addEventListener('click', function () { openVideo(v); }); hv.appendChild(t);
