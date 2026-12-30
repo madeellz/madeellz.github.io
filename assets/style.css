@@ -671,3 +671,5 @@ h2{font-size:clamp(28px,3.2vw,42px);margin-bottom:14px}
 .foot{padding:56px 0 110px!important}
 .foot-peaks{height:110px!important}
 @media (max-width:700px){.foot{padding:44px 0 90px!important}.foot-peaks{height:80px!important}}
+/* watermark stays still (user) */
+.hero.ed .giant{animation:none!important}

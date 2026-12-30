@@ -165,9 +165,12 @@
   });
   var h1 = document.querySelector('.hero h1');
   if (h1 && !reduce) {
-    var txt = h1.textContent; h1.textContent = ''; h1.style.animation = 'none';
-    txt.split('').forEach(function (c, i) {
-      var sp = el('span', 'ch', c === ' ' ? '\u00a0' : c); sp.style.animationDelay = (i * 0.035) + 's'; h1.appendChild(sp);
+    var parts = Array.prototype.slice.call(h1.childNodes); h1.textContent = ''; h1.style.animation = 'none'; var ci = 0;
+    parts.forEach(function (nd) {
+      if (nd.nodeType !== 3) { h1.appendChild(nd); return; }   // keep <br> so the name stays on two lines
+      nd.nodeValue.split('').forEach(function (c) {
+        var sp = el('span', 'ch', c === ' ' ? '\u00a0' : c); sp.style.animationDelay = (ci++ * 0.035) + 's'; h1.appendChild(sp);
+      });
     });
   }
   var hc = document.querySelector('.hero-card');
@@ -185,29 +188,6 @@
       c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
     });
   });
-  // ---------- hero parallax (ΛDEL drifts behind the portrait) ----------
-  var giant = document.querySelector('.hero.ed .giant'), por = document.querySelector('.hero.ed .portrait');
-  if (giant && !reduce) {
-    var tx = 0, ty = 0, cx = 0, cy = 0, sy = 0;
-    if (window.matchMedia('(pointer:fine)').matches) {
-      document.querySelector('.hero.ed').addEventListener('mousemove', function (e) {
-        tx = (e.clientX / window.innerWidth - .5) * -28; ty = (e.clientY / window.innerHeight - .5) * -14;
-      });
-    }
-    window.addEventListener('scroll', function () { sy = window.scrollY; }, { passive: true });
-    var t0 = performance.now();
-    (function loop(t) {
-      cx += (tx - cx) * .06; cy += (ty - cy) * .06;
-      var drift = Math.sin((t - t0) / 3200) * 6;
-      if (t - t0 > 1500) {
-        giant.style.animation = 'none'; giant.style.opacity = 1;
-        giant.style.transform = 'translateX(-50%) translate3d(' + (cx + drift).toFixed(2) + 'px,' + (cy + sy * .35).toFixed(2) + 'px,0)';
-        if (por && t - t0 > 1800) { por.style.animation = 'none'; por.style.opacity = 1; por.style.transform = 'translateX(-31%) translate3d(' + (cx * -.35).toFixed(2) + 'px,' + (sy * .12).toFixed(2) + 'px,0)'; }
-      }
-      requestAnimationFrame(loop);
-    })(t0);
-  }
-
   // ---------- services: columns that glide one by one (loop, pause on hover) ----------
   var dl = document.querySelector('.deliver .cols6');
   if (dl && !dl.parentNode.classList.contains('colwin')) {
