@@ -40,8 +40,7 @@
       body.appendChild(dl);
       var acts = el('div', 'cert-acts');
       var v = el('a', 'btn btn-sm btn-dark', 'Verify on Oracle ↗'); v.href = c.v; v.target = '_blank'; v.rel = 'noopener';
-      var p = el('a', 'btn btn-sm btn-line', 'Certificate PDF'); p.href = c.pdf; p.target = '_blank'; p.rel = 'noopener';
-      acts.appendChild(v); acts.appendChild(p); body.appendChild(acts);
+      acts.appendChild(v); body.appendChild(acts);
       card.appendChild(body);
       grid.appendChild(card);
     });
