@@ -769,3 +769,13 @@ button.ph-btn{background:#A6D269!important;color:#023528!important}
 .foot{background:linear-gradient(to bottom,#4F8A72 0%,#17614a 25%,#0a4535 55%,#023528 100%)!important}
 .foot-sky{height:56px!important}.foot{margin-top:56px!important;padding:26px 0 30px!important}@media (max-width:700px){.foot-sky{height:40px!important}.foot{margin-top:40px!important}}
 .foot .foot-in{display:flex!important;justify-content:space-between!important;flex-wrap:nowrap}.foot .f-links{display:contents!important}@media (max-width:900px){.foot .foot-in{flex-wrap:wrap;justify-content:flex-start!important;gap:14px 26px}}
+/* home videos as cards: full thumbnail on top, title below, page width */
+.vids-ed #homeVideos{width:auto!important;margin-left:0!important;border-radius:0!important;gap:22px!important;background:none!important;overflow:visible!important}
+.vids-ed #homeVideos .vtile{aspect-ratio:auto!important;display:flex;flex-direction:column;background:rgba(254,247,235,.04);border:1px solid rgba(166,210,105,.14);border-radius:18px;overflow:hidden;transition:border-color .3s,transform .4s}
+.vids-ed #homeVideos .vtile:hover{border-color:rgba(166,210,105,.5);transform:translateY(-4px)}
+.vids-ed #homeVideos .vtile::after{display:none}
+.vids-ed #homeVideos .vtile img{position:relative;inset:auto;height:auto;aspect-ratio:16/9;filter:none;transform:none!important}
+.vids-ed #homeVideos .vt-txt{position:static;padding:18px 22px 24px!important}
+.vids-ed #homeVideos .vt-txt b{font-size:17px}
+.vids-ed #homeVideos .vplay{top:0;left:0;right:0;height:auto;aspect-ratio:16/9;bottom:auto}
+.vids-ed #homeVideos .vtile img{display:block;width:100%}
