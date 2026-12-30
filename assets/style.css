@@ -547,3 +547,102 @@ h2{font-size:clamp(28px,3.2vw,42px);margin-bottom:14px}
 .also-list li::before{position:absolute;left:-24px;top:.85em;margin:0!important;width:12px}
 @media (max-width:700px){.also-list li{padding-left:22px}.also-list li::before{left:0}}
 .also-list{margin-top:8px!important;line-height:26px}
+/* What I deliver: interactive cards carousel (replaces marquee) */
+.deliver .cols6{display:flex!important;width:auto;animation:none!important;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 10px;border:0!important;cursor:grab;user-select:none}
+.deliver .cols6::-webkit-scrollbar{display:none}
+.deliver .cols6.drag{cursor:grabbing;scroll-snap-type:none}
+.deliver .svc{border-top:1px solid var(--deep);padding-top:28px}
+.deliver .cols6 li{position:relative;flex:0 0 340px;min-width:0;min-height:290px;scroll-snap-align:start;display:flex!important;flex-direction:column;padding:30px 30px 28px!important;border:1px solid #dfe6e1!important;border-radius:22px;background:#fff;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .45s,box-shadow .45s,color .45s;overflow:hidden}
+.deliver .cols6 li::before{content:attr(data-n)!important;font-family:Sora!important;font-weight:600;font-size:54px!important;line-height:1;letter-spacing:-.04em;color:transparent!important;-webkit-text-stroke:1.4px var(--green);margin:0 0 auto!important;padding-bottom:40px}
+.deliver .cols6 b{white-space:normal;font-size:23px;line-height:1.2;margin:0 0 10px;color:var(--deep);transition:color .45s}
+.deliver .cols6 span{white-space:normal;font-size:15.5px;line-height:1.55;color:var(--muted);transition:color .45s;max-width:260px}
+.deliver .svc-pk{position:absolute;right:26px;top:30px;width:46px;color:#cfdcd4;transition:color .45s,transform .45s}
+.deliver .cols6 li:hover{transform:translateY(-8px);background:radial-gradient(120% 120% at 90% 0%,#1d6b52,#023528 70%);box-shadow:0 30px 60px -28px rgba(2,53,40,.55);border-color:transparent!important}
+.deliver .cols6 li:hover::before{-webkit-text-stroke-color:#A6D269}
+.deliver .cols6 li:hover b{color:#FEF7EB}.deliver .cols6 li:hover span{color:rgba(254,247,235,.75)}
+.deliver .cols6 li:hover .svc-pk{color:#A6D269;transform:translateY(-4px)}
+.svc-nav{display:flex;align-items:center;gap:18px;margin-top:26px}
+.svc-b{width:52px;height:52px;border-radius:50%;border:1px solid var(--deep);background:transparent;color:var(--deep);font-size:20px;cursor:pointer;transition:background .3s,color .3s}
+.svc-b:hover{background:var(--deep);color:#A6D269}
+.svc-bar{flex:1;height:3px;background:#e3e9e5;border-radius:2px;overflow:hidden}
+.svc-bar i{display:block;height:100%;background:var(--green);border-radius:2px;transition:margin .3s}
+@media (max-width:700px){.deliver .cols6 li{flex-basis:82%}}
+.deliver .cols6{padding:16px 2px 14px!important}
+.deliver .cols6 li::before{margin:0!important;padding-bottom:56px!important}
+.deliver .cols6 b{min-height:2.4em;display:flex!important;align-items:flex-start}
+.deliver .cols6 b{display:block!important}
+/* Section names as big outlined display type (replaces "01 | About") */
+.sec-word{position:relative;z-index:0;margin:0 0 -.32em;font-family:Sora;font-weight:600;font-size:clamp(64px,10.5vw,168px);line-height:.9;letter-spacing:-.045em;color:transparent;-webkit-text-stroke:1.3px rgba(21,92,72,.45);white-space:nowrap;pointer-events:none;user-select:none}
+.sec-word.on-dark,.dark .sec-word{-webkit-text-stroke-color:rgba(166,210,105,.45)}
+.sec-word::after{content:"";display:inline-block;width:.32em;height:.06em;border-radius:.03em;background:#A6D269;margin-left:.12em;vertical-align:.12em}
+.sec-word + *, .split-h + *{position:relative;z-index:1}
+.split-h:has(.sec-word){align-items:flex-end}
+.split-h .sec-word{margin-bottom:-.18em}
+.split-h .arrow-l{position:relative;z-index:1;margin-bottom:.6em}
+@media (max-width:700px){.sec-word{font-size:clamp(46px,14vw,80px);white-space:normal}}
+.sec-word{-webkit-text-stroke:0!important;color:rgba(21,92,72,.11)}
+.sec-word.on-dark,.dark .sec-word{color:rgba(166,210,105,.10)}
+.split-h .sec-word{margin-bottom:18px}
+.split-h .arrow-l{white-space:nowrap;margin-bottom:30px}
+.creds .sec-word{font-size:clamp(54px,6vw,96px)}
+.split-h .sec-word{flex:1 1 auto;min-width:0;overflow:visible}.split-h .arrow-l{flex:0 0 auto}
+.split-h .sec-word::after{display:none}
+/* What I deliver: switcher (replaces cards) */
+.deliver .svc,.deliver .svc-nav{display:none}
+.sw{border-top:1px solid var(--deep)}
+.sw-tabs{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:8px;border-bottom:1px solid var(--hair)}
+.sw-t{position:relative;flex:0 1 auto;background:none;border:0;padding:20px 2px 18px;font-family:Sora;font-weight:500;font-size:15px;color:var(--muted);cursor:pointer;white-space:nowrap;transition:color .3s}
+.sw-t:hover,.sw-t.on{color:var(--deep)}
+.sw-t i{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:#A6D269}
+.sw-t.on i{width:100%;animation:swbar var(--dur,4s) linear both}
+.sw.hold .sw-t.on i,.sw-t.on i{}
+.sw.hold .sw-t.on i{animation:none;width:100%}
+@keyframes swbar{from{width:0}to{width:100%}}
+.sw-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;padding:44px 0 10px;min-height:150px}
+.sw-h{margin:0;font-family:Sora;font-weight:600;font-size:clamp(28px,3vw,42px);line-height:1.1;letter-spacing:-.02em;color:var(--deep)}
+.sw-d{margin:0;font-size:18px;line-height:1.6;color:var(--muted);max-width:460px}
+.sw-panel.in .sw-h{animation:swIn .6s cubic-bezier(.2,.7,.2,1) both}
+.sw-panel.in .sw-d{animation:swIn .6s cubic-bezier(.2,.7,.2,1) .08s both}
+@keyframes swIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:1100px){.sw-tabs{overflow-x:auto;scrollbar-width:none;justify-content:flex-start;gap:26px}.sw-tabs::-webkit-scrollbar{display:none}}
+@media (max-width:700px){.sw-panel{grid-template-columns:1fr;gap:14px}}
+/* section words smaller (user: too big) */
+.sec-word{font-size:clamp(48px,6.4vw,100px)}
+.creds .sec-word{font-size:clamp(44px,5vw,80px)}
+.deliver .cols6{display:none!important}
+.sw-t{font-size:14px;padding:20px 0 18px}
+.sw-tabs{gap:0}
+.sw-panel{align-items:baseline;padding-top:40px}
+.split-h:has(.sec-word){align-items:baseline}.split-h .arrow-l{margin-bottom:0}
+/* What I deliver: big-type tickers (replaces switcher) */
+.sw{display:none!important}
+.deliver{overflow:hidden}
+.tick{border-top:1px solid var(--deep);padding:26px 0 6px;margin:0 calc(50% - 50vw);}
+.tk-row{overflow:hidden;white-space:nowrap;padding:10px 0}
+.tk-track{display:inline-flex;align-items:center;animation:tk 48s linear infinite}
+.tk-row.rev .tk-track{animation-direction:reverse;animation-duration:56s}
+.tick:hover .tk-track{animation-play-state:paused}
+.tk-i{font-family:Sora;font-weight:600;font-size:clamp(34px,4.6vw,68px);letter-spacing:-.03em;line-height:1.1;color:var(--deep);padding:0 .1em;transition:color .3s}
+.tk-row.rev .tk-i{color:rgba(21,92,72,.32)}
+.tk-i:hover{color:var(--green)}
+.tk-s{display:inline-block;width:.5em;height:.09em;min-width:26px;min-height:5px;border-radius:3px;background:#A6D269;margin:0 .55em;font-size:clamp(34px,4.6vw,68px)}
+@keyframes tk{to{transform:translateX(-33.333%)}}
+@media (prefers-reduced-motion:reduce){.tk-track{animation-duration:140s}}
+/* What I deliver: back to the original columns, gliding (user picked this base) */
+.tick,.sw,.svc-nav{display:none!important}
+.deliver{overflow:visible}
+.deliver .colwin{overflow:hidden;border-top:1px solid var(--deep)}
+.deliver .cols6{display:flex!important;width:auto!important;animation:none!important;gap:0!important;overflow:visible!important;padding:0!important;border:0!important;cursor:default;scroll-snap-type:none;will-change:transform}
+.deliver .cols6 li{flex:0 0 25%!important;min-height:0!important;display:block!important;padding:22px 22px 14px!important;border:0!important;border-left:1px solid var(--hair)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important;scroll-snap-align:none}
+.deliver .cols6 li::before{content:attr(data-n)!important;display:block;font-family:Sora!important;font-weight:500;font-size:14px!important;line-height:1;letter-spacing:0;color:var(--green)!important;-webkit-text-stroke:0!important;margin:0 0 34px!important;padding:0!important}
+.deliver .cols6 b{display:block!important;min-height:0!important;white-space:nowrap;font-size:19px!important;line-height:1.3;margin:0 0 8px!important;color:var(--deep)!important}
+.deliver .cols6 span{display:block;white-space:normal;font-size:14px!important;line-height:1.7;color:var(--muted)!important;max-width:240px}
+.deliver .cols6 li:hover b{color:var(--green)!important}
+.deliver .svc-pk{display:none!important}
+.col-arrows{display:inline-flex;gap:8px;margin-left:22px;vertical-align:middle}
+.col-arrows button{width:34px;height:34px;border-radius:50%;border:1px solid var(--hair);background:none;color:var(--deep);cursor:pointer;font-size:14px;transition:border-color .3s,background .3s}
+.col-arrows button:hover{border-color:var(--deep);background:var(--deep);color:#A6D269}
+@media (max-width:900px){.deliver .cols6 li{flex-basis:50%!important}}
+.deliver .cols6 b{white-space:normal!important}
+.deliver .colwin{margin-left:-23px;clip-path:inset(-2px 0 0 23px)}
+.deliver .cols6 b{min-height:2.6em!important}

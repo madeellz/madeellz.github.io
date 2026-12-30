@@ -208,15 +208,35 @@
     })(t0);
   }
 
-  // ---------- services strip: duplicate for a seamless loop ----------
+  // ---------- services: columns that glide one by one (loop, pause on hover) ----------
   var dl = document.querySelector('.deliver .cols6');
-  if (dl && !dl.parentNode.classList.contains('marq')) {
-    var wrapM = document.createElement('div'); wrapM.className = 'marq';
-    dl.parentNode.insertBefore(wrapM, dl); wrapM.appendChild(dl);
-    Array.prototype.slice.call(dl.children).forEach(function (li, i) {
-      li.style.counterIncrement = 'none'; li.setAttribute('data-n', ('0' + (i + 1)).slice(-2));
-      var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); dl.appendChild(c);
-    });
+  if (dl && !dl.parentNode.classList.contains('colwin')) {
+    var win = document.createElement('div'); win.className = 'colwin';
+    dl.parentNode.insertBefore(win, dl); win.appendChild(dl);
+    var orig = Array.prototype.slice.call(dl.children);
+    orig.forEach(function (li, i) { li.setAttribute('data-n', ('0' + (i + 1)).slice(-2)); });
+    orig.forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); dl.appendChild(c); });
+    var idx = 0, n = orig.length, hover = false;
+    var colW = function () { return dl.children[0].getBoundingClientRect().width; };
+    var move = function (anim) {
+      dl.style.transition = anim ? 'transform .9s cubic-bezier(.65,0,.35,1)' : 'none';
+      dl.style.transform = 'translateX(' + (-idx * colW()) + 'px)';
+    };
+    var step = function (d) {
+      if (d < 0 && idx === 0) { idx = n; move(false); void dl.offsetWidth; }
+      idx += d; move(true);
+      if (idx >= n) setTimeout(function () { idx -= n; move(false); }, 950);
+    };
+    win.addEventListener('mouseenter', function () { hover = true; });
+    win.addEventListener('mouseleave', function () { hover = false; });
+    var pb = document.querySelector('.deliver .col-prev'), nb = document.querySelector('.deliver .col-next');
+    if (pb) pb.addEventListener('click', function () { step(-1); });
+    if (nb) nb.addEventListener('click', function () { step(1); });
+    var sx = null;
+    win.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    win.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); sx = null; });
+    window.addEventListener('resize', function () { move(false); });
+    if (!reduce) setInterval(function () { if (!hover && document.visibilityState === 'visible') step(1); }, 3200);
   }
 
   // ---------- count-up on the big numbers (final value stays in the HTML) ----------
