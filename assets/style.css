@@ -763,3 +763,7 @@ button.ph-btn{background:#A6D269!important;color:#023528!important}
 .foot{background:linear-gradient(to top,#023528 0%,rgba(2,53,40,.82) 55%,rgba(2,53,40,.45) 100%)!important;margin-top:90px;padding:40px 0 46px!important}
 .foot-sky{height:90px}
 .foot-sky{bottom:100%!important}.foot{border-top:0!important;box-shadow:none!important}
+.foot{background:linear-gradient(to top,#012a20 0%,#023528 45%,#1E6A50 100%)!important}
+.foot-sky{height:150px!important}.foot{margin-top:150px!important;background:linear-gradient(to bottom,#0E5442 0%,#023528 100%)!important}@media (max-width:700px){.foot-sky{height:90px!important}.foot{margin-top:90px!important}}
+.foot-sky{height:90px!important;bottom:calc(100% - 1px)!important}.foot{margin-top:90px!important;background:linear-gradient(to bottom,#82AA97 0%,#2c7a5e 22%,#0E5442 50%,#023528 100%)!important}@media (max-width:700px){.foot-sky{height:60px!important}.foot{margin-top:60px!important}}
+.foot{background:linear-gradient(to bottom,#4F8A72 0%,#17614a 25%,#0a4535 55%,#023528 100%)!important}
