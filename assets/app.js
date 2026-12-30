@@ -295,4 +295,15 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.card, .timeline li, .cert, .conn, .process > div, .tile, .vcard, .proj, .other li, .cols6 li, .vtile, .bignums div').forEach(function (n) { var sib = Array.prototype.indexOf.call(n.parentNode.children, n); n.style.setProperty('--d', (Math.min(sib, 8) * 0.08) + 's'); n.classList.add('rv'); io.observe(n); });
   }
+
+  // footer over a dark section: keep it dark so the peaks follow the colour above
+  (function () {
+    var f = document.querySelector('.foot'); if (!f) return;
+    var pv = f.previousElementSibling; while (pv && (pv.tagName === 'SCRIPT' || !pv.offsetHeight)) pv = pv.previousElementSibling;
+    if (!pv) return;
+    var cs = getComputedStyle(pv), m = cs.backgroundColor.match(/[\d.]+/g) || [], dark;
+    if (m.length >= 3 && (m[3] === undefined || +m[3] > 0.5)) dark = (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) < 110;
+    else dark = cs.backgroundImage !== 'none';
+    if (dark) f.classList.add('foot-dark');
+  })();
 })();

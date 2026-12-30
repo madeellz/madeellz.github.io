@@ -802,3 +802,8 @@ button.ph-btn{background:#A6D269!important;color:#023528!important}
 .foot{margin-top:-56px!important;padding-top:82px!important;background:linear-gradient(to bottom,#4F8A72 0%,#17614a 25%,#0a4535 55%,#023528 100%) 0 56px/100% calc(100% - 56px) no-repeat!important;z-index:2}
 .foot-sky{top:0!important;bottom:auto!important}
 @media (max-width:700px){.foot{margin-top:-40px!important;padding-top:64px!important;background-position:0 40px!important;background-size:100% calc(100% - 40px)!important}}
+.foot.foot-dark{background:linear-gradient(to bottom,#023528 0%,#01271d 100%) 0 56px/100% calc(100% - 56px) no-repeat!important}
+.foot.foot-dark .foot-sky path:nth-child(1){fill:#1d6b52;fill-opacity:.25}
+.foot.foot-dark .foot-sky path:nth-child(2){fill:#0E5442;fill-opacity:.6}
+.foot.foot-dark .foot-sky path:nth-child(3){fill:#023528;fill-opacity:1}
+@media (max-width:700px){.foot.foot-dark{background-position:0 40px!important;background-size:100% calc(100% - 40px)!important}}
