@@ -768,3 +768,4 @@ button.ph-btn{background:#A6D269!important;color:#023528!important}
 .foot-sky{height:90px!important;bottom:calc(100% - 1px)!important}.foot{margin-top:90px!important;background:linear-gradient(to bottom,#82AA97 0%,#2c7a5e 22%,#0E5442 50%,#023528 100%)!important}@media (max-width:700px){.foot-sky{height:60px!important}.foot{margin-top:60px!important}}
 .foot{background:linear-gradient(to bottom,#4F8A72 0%,#17614a 25%,#0a4535 55%,#023528 100%)!important}
 .foot-sky{height:56px!important}.foot{margin-top:56px!important;padding:26px 0 30px!important}@media (max-width:700px){.foot-sky{height:40px!important}.foot{margin-top:40px!important}}
+.foot .foot-in{display:flex!important;justify-content:space-between!important;flex-wrap:nowrap}.foot .f-links{display:contents!important}@media (max-width:900px){.foot .foot-in{flex-wrap:wrap;justify-content:flex-start!important;gap:14px 26px}}
