@@ -673,3 +673,4 @@ h2{font-size:clamp(28px,3.2vw,42px);margin-bottom:14px}
 @media (max-width:700px){.foot{padding:44px 0 90px!important}.foot-peaks{height:80px!important}}
 /* watermark stays still (user) */
 .hero.ed .giant{animation:none!important}
+.ed-sub{max-width:none!important;white-space:nowrap}@media (max-width:700px){.ed-sub{white-space:normal}}
