@@ -722,3 +722,44 @@ html,body{background:#FEF7EB!important}
 .ph-form .bad{border-color:#c0583f}
 button.ph-btn{border:0;width:100%;cursor:pointer;font-family:inherit}
 .ph-days i:not(.off),.ph-times i{cursor:pointer}
+/* footer v4: layered soft translucent pyramids rising into the cream above */
+.foot{clip-path:none!important;overflow:visible!important;margin-top:120px;padding:44px 0 52px!important}
+.foot-sky{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:120px;display:block;pointer-events:none}
+.f-links a{display:inline-flex;align-items:center;gap:8px}
+.f-links svg{width:15px;height:15px;fill:#A6D269;color:#A6D269;flex:none}
+@media (max-width:700px){.foot{margin-top:70px}.foot-sky{height:70px}}
+/* credentials: big word on its own row at the top, fuller layout */
+.creds{padding-top:56px!important;padding-bottom:72px!important}
+.creds-in{row-gap:10px!important;align-items:center}
+.creds .sec-word{grid-column:1/-1;font-size:clamp(64px,9vw,150px)!important;line-height:.9;margin:0!important}
+.creds h2.mega{font-size:clamp(40px,4.6vw,68px)!important}
+.cred-areas{display:grid!important;grid-template-columns:1fr 1fr;gap:10px 28px;margin:26px 0 34px!important;max-width:520px}
+.cert-fan{height:430px!important;margin-top:-60px}
+.cert-fan img{width:84%!important;left:8%!important}
+@media (max-width:900px){.cert-fan{height:300px!important;margin-top:0}}
+/* booking: full-width band, no card, no white around it */
+.book{padding:0!important;position:relative;overflow:hidden;background:radial-gradient(90% 140% at 80% 0%,#1d6b52 0%,#0a4535 40%,#023528 78%)!important;color:#FEF7EB}
+.book-in{background:none!important;border-radius:0!important;overflow:visible!important;padding:96px 28px!important}
+@media (max-width:800px){.book-in{padding:64px 20px!important}}
+/* booking v3: section word header, grain texture, peaks, calendar in the same greens */
+.book::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.book::after{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 200' preserveAspectRatio='none'%3E%3Cpath d='M0 200 L0 120 L210 40 L420 130 L640 20 L860 120 L1080 50 L1300 130 L1440 80 L1440 200Z' fill='%23FEF7EB' fill-opacity='.03'/%3E%3Cpath d='M0 200 L0 160 L260 90 L520 170 L780 80 L1020 170 L1260 100 L1440 150 L1440 200Z' fill='%23FEF7EB' fill-opacity='.04'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+.book-peak{display:none!important}
+.book-in{position:relative;z-index:1;padding:72px 28px 110px!important;row-gap:8px!important;align-items:start!important}
+.book-word{grid-column:1/-1;margin:0 0 18px!important;line-height:.9}
+.book-txt{padding-top:20px}
+.book-txt h2{font-size:clamp(36px,4vw,58px)!important;line-height:1.05}
+.book-cal{background:rgba(254,247,235,.05)!important;border:1px solid rgba(166,210,105,.22);backdrop-filter:blur(8px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)!important;min-height:0!important}
+.book-cal-ph{color:#FEF7EB!important}
+.ph-days i,.ph-times i{background:rgba(254,247,235,.04)!important;border-color:rgba(254,247,235,.14)!important;color:#FEF7EB!important}
+.ph-days i.off{color:rgba(254,247,235,.28)!important;background:transparent!important;border-color:rgba(254,247,235,.07)!important}
+.ph-days i.on,.ph-times i.on{background:#A6D269!important;color:#023528!important;border-color:#A6D269!important;font-weight:600}
+.ph-days i:not(.off):hover,.ph-times i:hover{border-color:#A6D269!important}
+.ph-form input,.ph-form textarea{background:rgba(254,247,235,.06)!important;border-color:rgba(254,247,235,.16)!important;color:#FEF7EB!important}
+.ph-form input::placeholder,.ph-form textarea::placeholder{color:rgba(254,247,235,.5)}
+.ph-form input:focus,.ph-form textarea:focus{border-color:#A6D269!important}
+button.ph-btn{background:#A6D269!important;color:#023528!important}
+/* footer v5: everything translucent, darkest at the bottom, lighter towards the top */
+.foot{background:linear-gradient(to top,#023528 0%,rgba(2,53,40,.82) 55%,rgba(2,53,40,.45) 100%)!important;margin-top:90px;padding:40px 0 46px!important}
+.foot-sky{height:90px}
+.foot-sky{bottom:100%!important}.foot{border-top:0!important;box-shadow:none!important}
