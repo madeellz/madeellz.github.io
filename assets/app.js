@@ -237,6 +237,38 @@
     if (!reduce) setInterval(function () { if (!hover && document.visibilityState === 'visible') step(1); }, 3200);
   }
 
+  // ---------- booking: live Google calendar when the link is set, preview otherwise ----------
+  var bf = document.getElementById('bookFrame');
+  if (bf) {
+    var box = bf.parentNode, url = bf.getAttribute('data-src');
+    if (url) { bf.src = url; box.classList.add('live'); }
+    else {
+      var d = box.querySelector('.ph-days'), tm = box.querySelector('.ph-times');
+      ['Mo','Tu','We','Th','Fr','Sa','Su'].forEach(function (n) { d.appendChild(el('i', 'off', n)); });
+      for (var k = 1; k <= 14; k++) { d.appendChild(el('i', k === 3 ? 'on' : (k % 7 === 5 || k % 7 === 6 ? 'off' : ''), String(k + 3))); }
+      ['10:00','10:30','11:00','13:00','14:30','16:00'].forEach(function (t, i) { tm.appendChild(el('i', i === 1 ? 'on' : '', t)); });
+      // real dates from tomorrow, Fri/Sat off; picking works; confirm sends the request by email until the calendar link is set
+      var now = new Date(), cells = d.querySelectorAll('i'), start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      while (start.getDay() !== 1) start.setDate(start.getDate() - 1);
+      for (var c = 7; c < cells.length; c++) {
+        var dt = new Date(start); dt.setDate(start.getDate() + c - 7);
+        cells[c].textContent = dt.getDate(); cells[c].dataset.date = dt.toDateString();
+        cells[c].className = (dt <= now || dt.getDay() === 5 || dt.getDay() === 6) ? 'off' : '';
+      }
+      var firstOn = [].filter.call(cells, function (x, i) { return i > 6 && !x.className; })[0]; if (firstOn) firstOn.className = 'on';
+      function pick(list) { list.addEventListener('click', function (e) { var t = e.target; if (t.tagName !== 'I' || t.classList.contains('off')) return; [].forEach.call(list.children, function (x) { x.classList.remove('on'); }); t.classList.add('on'); }); }
+      pick(d); pick(tm);
+      box.querySelector('.ph-btn').addEventListener('click', function () {
+        var f = {}, ok = true;
+        [].forEach.call(box.querySelectorAll('input,textarea'), function (x) { f[x.name] = x.value.trim(); var bad = x.required && !x.checkValidity(); x.classList.toggle('bad', bad); if (bad) ok = false; });
+        if (!ok) return;
+        var day = d.querySelector('.on'), time = tm.querySelector('.on');
+        var body = 'Requested slot: ' + (day ? day.dataset.date : '') + ' at ' + (time ? time.textContent : '') + ' (Cairo time)\nName: ' + f.name + '\nEmail: ' + f.email + '\nCompany: ' + f.company + '\nPhone: ' + f.phone + '\nTopic: ' + f.topic;
+        location.href = 'mailto:mohamed.adeell9955@gmail.com?subject=' + encodeURIComponent('Call booking request - ' + (f.company || f.name)) + '&body=' + encodeURIComponent(body);
+      });
+    }
+  }
+
   // ---------- count-up on the big numbers (final value stays in the HTML) ----------
   var nums = document.querySelectorAll('.bignums b');
   if (nums.length && 'IntersectionObserver' in window && !reduce) {

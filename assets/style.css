@@ -681,3 +681,44 @@ h2{font-size:clamp(28px,3.2vw,42px);margin-bottom:14px}
 .vtile img.hq{transform:scale(1.34)}            /* crop the black bars of 4:3 thumbnails */
 .vtile:hover img.hq{transform:scale(1.4)}
 .vids-ed .vt-txt{padding-left:clamp(20px,2.4vw,40px)!important;padding-right:clamp(20px,2.4vw,40px)!important}
+/* Book a call: text left, live Google booking calendar right */
+.book-in{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.book-peak{opacity:.35}
+.book-txt h2{font-size:clamp(34px,4vw,56px)}
+.book-alt{margin-top:26px!important;font-size:15px!important}
+.book-alt a{color:#A6D269;font-weight:600}
+.book-cal{position:relative;z-index:2;background:#FEF7EB;border-radius:20px;min-height:520px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+.book-cal iframe{display:none;width:100%;height:600px;border:0}
+.book-cal.live iframe{display:block}.book-cal.live .book-cal-ph{display:none}
+.book-cal-ph{display:grid;gap:14px;padding:30px;color:var(--deep);font-family:Sora}
+.book-cal-ph b{font-size:15px}
+.ph-days,.ph-times{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.ph-times{grid-template-columns:repeat(3,1fr)}
+.ph-days i,.ph-times i{font-style:normal;display:grid;place-items:center;height:44px;border-radius:12px;border:1px solid #dfe6e1;font-size:13px;color:var(--deep);background:#fff}
+.ph-days i.on,.ph-times i.on{background:var(--deep);color:#A6D269;border-color:var(--deep)}
+.ph-days i.off{color:#b9c4be;background:transparent}
+@media (max-width:900px){.book-in{grid-template-columns:1fr}.book-cal{min-height:0}}
+/* credentials: word above the heading, no overlap */
+.creds .sec-word{margin-bottom:14px!important}
+.sec-word::after{display:none!important}
+/* full-bleed blocks must not make a side scrollbar */
+html,body{overflow-x:clip}
+/* footer: top edge is an irregular pyramid skyline, short band, info centred */
+.foot{padding:118px 0 48px!important;background:#023528!important;
+clip-path:polygon(0 64px,5% 40px,9% 54px,15% 14px,21% 50px,26% 36px,31% 58px,38% 22px,43% 46px,47% 34px,52% 60px,58% 6px,64% 48px,68% 30px,73% 56px,79% 18px,85% 50px,89% 38px,94% 58px,100% 28px,100% 100%,0 100%)}
+.foot-peaks{display:none!important}
+.foot .foot-in{align-items:center}
+@media (max-width:700px){.foot{padding:96px 0 36px!important}}
+html,body{background:#FEF7EB!important}
+.book-cal-ph{gap:12px;padding:28px 30px}
+.ph-form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ph-form i{font-style:normal;display:flex;align-items:center;height:44px;padding:0 14px;border-radius:12px;border:1px solid #dfe6e1;background:#fff;font-size:13px;color:#8a9a92}
+.ph-form i.wide{grid-column:1/-1;height:64px;align-items:flex-start;padding-top:12px}
+.ph-btn{display:grid;place-items:center;height:48px;border-radius:999px;background:var(--deep);color:#A6D269;font-weight:600;font-size:14px;margin-top:4px}
+.ph-days i,.ph-times i{height:38px}
+.ph-form input,.ph-form textarea{font:inherit;display:block;width:100%;height:44px;padding:0 14px;border-radius:12px;border:1px solid #dfe6e1;background:#fff;font-size:13px;color:var(--deep);outline:none}
+.ph-form textarea{grid-column:1/-1;height:64px;padding-top:12px;resize:none}
+.ph-form input:focus,.ph-form textarea:focus{border-color:var(--deep)}
+.ph-form .bad{border-color:#c0583f}
+button.ph-btn{border:0;width:100%;cursor:pointer;font-family:inherit}
+.ph-days i:not(.off),.ph-times i{cursor:pointer}
