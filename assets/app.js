@@ -276,8 +276,8 @@
       es.forEach(function (en) {
         if (!en.isIntersecting) return; cio.unobserve(en.target);
         var b = en.target, t = b.firstChild; if (!t || t.nodeType !== 3) return;
-        var fin = t.nodeValue, n = parseInt(fin.replace(/,/g, ''), 10); if (!n) return;
-        t.nodeValue = '0'; var t0 = performance.now() + 250, dur = 1800;
+        var fin = b.dataset.fin, n = parseInt(fin.replace(/,/g, ''), 10); if (!n) return;
+        var t0 = performance.now() + 150, dur = 1800;
         (function step(now) {
           var k = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
           t.nodeValue = k < 1 ? Math.round(n * e).toLocaleString('en-US') : fin;
@@ -285,7 +285,7 @@
         })(t0);
       });
     }, { threshold: 1, rootMargin: '0px 0px -12% 0px' });
-    nums.forEach(function (b) { cio.observe(b); });
+    nums.forEach(function (b) { var t = b.firstChild; if (t && t.nodeType === 3) { b.dataset.fin = t.nodeValue; t.nodeValue = '0'; } cio.observe(b); });
   }
 
   // ---------- reveal ----------
