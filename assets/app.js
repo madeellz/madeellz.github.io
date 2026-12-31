@@ -337,8 +337,8 @@
   })();
 
   // ---------- video row: mouse drag to scroll (phones swipe natively) ----------
-  (function () {
-    var g = document.querySelector('.vids-ed #homeVideos'); if (!g) return;
+  [ '.vids-ed #homeVideos', '#certifications .certs' ].forEach(function (sel) {
+    var g = document.querySelector(sel); if (!g) return;
     var x0 = null, s0 = 0, drag = false;
     g.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'touch' || g.scrollWidth <= g.clientWidth + 2) return;
@@ -356,5 +356,8 @@
       setTimeout(function () { g.style.scrollSnapType = ''; }, 500);
     });
     g.addEventListener('click', function (e) { if (drag) { e.preventDefault(); e.stopPropagation(); drag = false; } }, true);
-  })();
+  });
 })();
+
+// desktop: content under the page title fills the rest of the first screen
+(function(){var ph=document.querySelector('.inner .page-hero');if(!ph)return;function f(){document.documentElement.style.setProperty('--ph',ph.offsetHeight+'px')}f();window.addEventListener('resize',f);window.addEventListener('load',f)})();
