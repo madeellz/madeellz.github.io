@@ -263,8 +263,8 @@
         [].forEach.call(box.querySelectorAll('input,textarea'), function (x) { f[x.name] = x.value.trim(); var bad = x.required && !x.checkValidity(); x.classList.toggle('bad', bad); if (bad) ok = false; });
         if (!ok) return;
         var day = d.querySelector('.on'), time = tm.querySelector('.on');
-        var body = 'Requested slot: ' + (day ? day.dataset.date : '') + ' at ' + (time ? time.textContent : '') + ' (Cairo time)\nName: ' + f.name + '\nEmail: ' + f.email + '\nCompany: ' + f.company + '\nPhone: ' + f.phone + '\nTopic: ' + f.topic;
-        location.href = 'mailto:mohamed.adeell9955@gmail.com?subject=' + encodeURIComponent('Call booking request - ' + (f.company || f.name)) + '&body=' + encodeURIComponent(body);
+        var ty = box.querySelector('.ph-type'); var body = 'Appointment type: ' + (ty ? ty.value : '') + '\nRequested slot: ' + (day ? day.dataset.date : '') + ' at ' + (time ? time.textContent : '') + ' (Cairo time)\nName: ' + f.name + '\nEmail: ' + f.email + '\nCompany: ' + f.company + '\nPhone: ' + f.phone + '\nTopic: ' + f.topic;
+        location.href = 'mailto:mohamed.adeell9955@gmail.com?subject=' + encodeURIComponent((box.querySelector('.ph-type') ? box.querySelector('.ph-type').value + ' - ' : 'Call booking - ') + (f.company || f.name)) + '&body=' + encodeURIComponent(body);
       });
     }
   }
@@ -305,5 +305,34 @@
     if (m.length >= 3 && (m[3] === undefined || +m[3] > 0.5)) dark = (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) < 110;
     else dark = cs.backgroundImage !== 'none';
     if (dark) f.classList.add('foot-dark');
+  })();
+
+  // ---------- home certificate fan: all 15, swipe / drag / wheel to change the front one ----------
+  (function () {
+    var fan = document.querySelector('.creds .cert-fan'); if (!fan || !window.CERTS) return;
+    var C = window.CERTS, N = C.length, cur = 0, timer;
+    fan.innerHTML = '';
+    var imgs = C.map(function (c) { var i = document.createElement('img'); i.src = c.img; i.alt = c.n; i.loading = 'lazy'; i.draggable = false; fan.appendChild(i); return i; });
+    var cap = document.createElement('p'); cap.className = 'fan-cap'; fan.parentNode.appendChild(cap);
+    function lay() {
+      imgs.forEach(function (im, i) { var d = ((i - cur) % N + N) % N; if (d > N / 2) d -= N; im.dataset.pos = d === 0 ? '0' : d === -1 ? 'l' : d === 1 ? 'r' : (d < 0 ? 'hl' : 'hr'); });
+      cap.innerHTML = ''; var b = document.createElement('b'); b.textContent = C[cur].n.replace(/^Oracle /, '').replace(/ Certified.*$/, ''); cap.appendChild(b);
+      cap.appendChild(document.createTextNode(' ' + (cur + 1) + ' / ' + N));
+    }
+    function go(k) { cur = ((cur + k) % N + N) % N; lay(); }
+    function auto() { clearInterval(timer); timer = setInterval(function () { go(1); }, 3200); }
+    lay(); auto();
+    fan.addEventListener('mouseenter', function () { clearInterval(timer); });
+    fan.addEventListener('mouseleave', auto);
+    var x0 = null, moved = false;
+    var tgt = null;
+    fan.addEventListener('pointerdown', function (e) { x0 = e.clientX; tgt = e.target; clearInterval(timer); });
+    window.addEventListener('pointerup', function (e) {
+      if (x0 === null) return; var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 30) go(dx < 0 ? 1 : -1);
+      else if (Math.abs(dx) < 8) { var p = tgt && tgt.dataset ? tgt.dataset.pos : ''; go(p === 'l' ? -1 : 1); }
+      auto();
+    });
+    var wl = 0; fan.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) < Math.abs(e.deltaY)) return; e.preventDefault(); var t = Date.now(); if (t - wl < 450) return; wl = t; go(e.deltaX > 0 ? 1 : -1); }, { passive: false });
   })();
 })();

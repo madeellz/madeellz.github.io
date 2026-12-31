@@ -827,3 +827,19 @@ button.ph-btn{background:#A6D269!important;color:#023528!important}
   .vids-ed #homeVideos::-webkit-scrollbar{display:none}
   .vids-ed #homeVideos .vtile{flex:0 0 80%;scroll-snap-align:start}
 }
+/* certificate fan carousel */
+.creds .cert-fan{touch-action:pan-y;cursor:grab;user-select:none}
+.creds .cert-fan img{transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .5s!important}
+.creds .cert-fan img[data-pos="0"]{transform:rotate(-1deg) translate(0,-14px)!important;z-index:3;opacity:1}
+.creds .cert-fan img[data-pos="l"]{transform:rotate(-9deg) translate(-60px,10px)!important;z-index:2;opacity:1}
+.creds .cert-fan img[data-pos="r"]{transform:rotate(5deg) translate(50px,0)!important;z-index:2;opacity:1}
+.creds .cert-fan img[data-pos="hl"]{transform:rotate(-14deg) translate(-110px,30px) scale(.9)!important;z-index:1;opacity:0}
+.creds .cert-fan img[data-pos="hr"]{transform:rotate(10deg) translate(100px,20px) scale(.9)!important;z-index:1;opacity:0}
+.creds .cert-fan:hover img{transform:none}
+.fan-cap{grid-column:2;margin:6px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+.fan-cap b{display:block;font-family:Sora;font-weight:600;font-size:15px;color:var(--deep);margin-bottom:2px}
+@media (max-width:900px){.fan-cap{grid-column:1}}
+@media (max-width:700px){.fan-cap{margin-top:26px!important}}
+.ph-type{font:inherit;font-size:14px;height:46px;width:100%;padding:0 40px 0 14px;border-radius:12px;border:1px solid rgba(254,247,235,.16);background:rgba(254,247,235,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A6D269' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;color:#FEF7EB;appearance:none;-webkit-appearance:none;outline:none;cursor:pointer}
+.ph-type:focus{border-color:#A6D269}
+.ph-type option{color:#023528;background:#FEF7EB}
