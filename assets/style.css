@@ -821,3 +821,9 @@ button.ph-btn{background:#A6D269!important;color:#023528!important}
 .page-hero .sec-head.split,.sec-head.split{align-items:center!important}
 @media (max-width:900px){#expertise .cards,#expertise .grid,#expertise .card-grid{grid-template-columns:1fr!important}}
 .hero.ed::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:5px;background:#FEF7EB;z-index:4;pointer-events:none}
+/* mobile: video cards swipe left/right */
+@media (max-width:700px){
+  .vids-ed #homeVideos{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;margin:0 -20px!important;padding:0 20px 6px!important;scroll-padding:0 20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .vids-ed #homeVideos::-webkit-scrollbar{display:none}
+  .vids-ed #homeVideos .vtile{flex:0 0 80%;scroll-snap-align:start}
+}
