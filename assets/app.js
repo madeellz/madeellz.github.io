@@ -271,20 +271,20 @@
 
   // ---------- count-up on the big numbers (final value stays in the HTML) ----------
   var nums = document.querySelectorAll('.bignums b');
-  if (nums.length && 'IntersectionObserver' in window && !reduce) {
+  if (nums.length && 'IntersectionObserver' in window) {
     var cio = new IntersectionObserver(function (es) {
       es.forEach(function (en) {
         if (!en.isIntersecting) return; cio.unobserve(en.target);
         var b = en.target, t = b.firstChild; if (!t || t.nodeType !== 3) return;
         var fin = t.nodeValue, n = parseInt(fin.replace(/,/g, ''), 10); if (!n) return;
-        var t0 = performance.now(), dur = 1600;
+        t.nodeValue = '0'; var t0 = performance.now() + 250, dur = 1800;
         (function step(now) {
-          var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+          var k = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
           t.nodeValue = k < 1 ? Math.round(n * e).toLocaleString('en-US') : fin;
           if (k < 1) requestAnimationFrame(step);
         })(t0);
       });
-    }, { threshold: .6 });
+    }, { threshold: 1, rootMargin: '0px 0px -12% 0px' });
     nums.forEach(function (b) { cio.observe(b); });
   }
 
