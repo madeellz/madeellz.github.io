@@ -39,7 +39,7 @@
       });
       body.appendChild(dl);
       var acts = el('div', 'cert-acts');
-      var v = el('a', 'btn btn-sm btn-dark', 'Verify on Oracle ↗'); v.href = c.v; v.target = '_blank'; v.rel = 'noopener';
+      var v = el('a', 'btn btn-sm btn-dark', 'Verify on Oracle ↗︎'); v.href = c.v; v.target = '_blank'; v.rel = 'noopener';
       acts.appendChild(v); body.appendChild(acts);
       card.appendChild(body);
       grid.appendChild(card);
@@ -74,7 +74,7 @@
     frameWrap.appendChild(f);
     cap.textContent = '';
     cap.appendChild(el('b', null, v.title));
-    var w = el('a', null, 'Watch on YouTube ↗'); w.href = 'https://www.youtube.com/watch?v=' + v.id; w.target = '_blank'; w.rel = 'noopener';
+    var w = el('a', null, 'Watch on YouTube ↗︎'); w.href = 'https://www.youtube.com/watch?v=' + v.id; w.target = '_blank'; w.rel = 'noopener';
     cap.appendChild(w);
     modal.classList.add('open'); document.body.style.overflow = 'hidden'; close.focus();
   }
