@@ -847,3 +847,8 @@ button.ph-btn{background:#A6D269!important;color:#023528!important}
 @media (max-width:700px){.vids-ed #homeVideos{overflow-x:auto!important;overflow-y:hidden!important}}
 body{font-variant-emoji:text}
 @media (max-width:900px){.nav.open,.nav.open .links{background:rgba(10,33,26,.55)!important;-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}.nav.open .links{border-top:1px solid rgba(255,255,255,.08)!important}}
+/* scrolled header: light green glass */
+.nav.solid{background:linear-gradient(180deg,rgba(29,107,82,.78),rgba(23,97,74,.62));-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 1px 0 rgba(254,247,235,.18),0 10px 30px -18px rgba(1,32,25,.45)}
+.nav.solid .nav-in{height:62px}
+.nav.solid .links{background:rgba(1,32,25,.18);border-color:rgba(254,247,235,.22)}
+@media (max-width:900px){.nav.solid .nav-in{height:64px}.nav.open .links{top:64px}.brand img{height:20px}}
