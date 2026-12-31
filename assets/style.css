@@ -846,3 +846,4 @@ button.ph-btn{background:#A6D269!important;color:#023528!important}
 @media (max-width:700px){.vids-ed #homeVideos{cursor:grab;touch-action:pan-x pan-y}}
 @media (max-width:700px){.vids-ed #homeVideos{overflow-x:auto!important;overflow-y:hidden!important}}
 body{font-variant-emoji:text}
+@media (max-width:900px){.nav.open,.nav.open .links{background:rgba(10,33,26,.55)!important;-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}.nav.open .links{border-top:1px solid rgba(255,255,255,.08)!important}}
