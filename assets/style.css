@@ -807,3 +807,16 @@ button.ph-btn{background:#A6D269!important;color:#023528!important}
 .foot.foot-dark .foot-sky path:nth-child(2){fill:#0E5442;fill-opacity:.6}
 .foot.foot-dark .foot-sky path:nth-child(3){fill:#023528;fill-opacity:1}
 @media (max-width:700px){.foot.foot-dark{background-position:0 40px!important;background-size:100% calc(100% - 40px)!important}}
+/* ===== design check fixes ===== */
+/* dashes sit inside the text column, so list text lines up with headings */
+.also-list li{padding-left:24px!important}
+.also-list li::before{left:0!important}
+/* credentials: certificates no longer cover the big word */
+.cert-fan{margin-top:-10px!important}
+/* booking points: one clean column */
+.book-points{flex-direction:column!important;gap:10px!important}
+/* expertise: 3 x 3 grid, no lonely last card */
+#expertise .cards,#expertise .grid,#expertise .card-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+/* page headers: button centred on the title */
+.page-hero .sec-head.split,.sec-head.split{align-items:center!important}
+@media (max-width:900px){#expertise .cards,#expertise .grid,#expertise .card-grid{grid-template-columns:1fr!important}}
