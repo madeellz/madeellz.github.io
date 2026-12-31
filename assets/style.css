@@ -843,3 +843,5 @@ button.ph-btn{background:#A6D269!important;color:#023528!important}
 .ph-type{font:inherit;font-size:14px;height:46px;width:100%;padding:0 40px 0 14px;border-radius:12px;border:1px solid rgba(254,247,235,.16);background:rgba(254,247,235,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A6D269' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;color:#FEF7EB;appearance:none;-webkit-appearance:none;outline:none;cursor:pointer}
 .ph-type:focus{border-color:#A6D269}
 .ph-type option{color:#023528;background:#FEF7EB}
+@media (max-width:700px){.vids-ed #homeVideos{cursor:grab;touch-action:pan-x pan-y}}
+@media (max-width:700px){.vids-ed #homeVideos{overflow-x:auto!important;overflow-y:hidden!important}}

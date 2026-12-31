@@ -335,4 +335,26 @@
     });
     var wl = 0; fan.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) < Math.abs(e.deltaY)) return; e.preventDefault(); var t = Date.now(); if (t - wl < 450) return; wl = t; go(e.deltaX > 0 ? 1 : -1); }, { passive: false });
   })();
+
+  // ---------- video row: mouse drag to scroll (phones swipe natively) ----------
+  (function () {
+    var g = document.querySelector('.vids-ed #homeVideos'); if (!g) return;
+    var x0 = null, s0 = 0, drag = false;
+    g.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch' || g.scrollWidth <= g.clientWidth + 2) return;
+      x0 = e.clientX; s0 = g.scrollLeft; drag = false; g.style.scrollSnapType = 'none';
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (x0 === null) return; var dx = e.clientX - x0;
+      if (Math.abs(dx) > 5) drag = true; if (drag) { g.scrollLeft = s0 - dx; e.preventDefault(); }
+    });
+    window.addEventListener('pointerup', function () {
+      if (x0 === null) return; x0 = null;
+      var cards = g.children, best = 0, bd = 1e9;
+      for (var i = 0; i < cards.length; i++) { var d = Math.abs(cards[i].offsetLeft - cards[0].offsetLeft - g.scrollLeft); if (d < bd) { bd = d; best = i; } }
+      g.scrollTo({ left: cards[best].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' });
+      setTimeout(function () { g.style.scrollSnapType = ''; }, 500);
+    });
+    g.addEventListener('click', function (e) { if (drag) { e.preventDefault(); e.stopPropagation(); drag = false; } }, true);
+  })();
 })();
